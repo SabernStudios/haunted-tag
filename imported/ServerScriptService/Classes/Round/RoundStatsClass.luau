@@ -9,7 +9,7 @@ function RoundStatsClass.new(player: Player): RoundStatsClass
 	self.PowerupsUsed = 0
 	self.Tags = 0
 	self.TimesTagged = 0
-	self.TimeSurvived = 0
+	self.TimeSurvived = 50
 	self.TimeSpentInChase = 0
 	
 	return self

@@ -63,6 +63,7 @@ local ClockTick = SoundEffects["clock tick"]
 local Modules = ReplicatedStorage.Shared.Modules
 
 local GuiModule = require(Modules.GuiModule)
+local CurrencyGuiModule = require(Modules.CurrencyGuiModule)
 
 -- Remotes
 local roundEvent = ReplicatedStorage.Shared.Remotes.RoundEvent
@@ -491,7 +492,7 @@ function ClientRoundEventService.OnPodiumCameraTween(self: ClientRoundEventServi
 	tween:Play()
 end
 
-function ClientRoundEventService.OnShowEndScreen(self: ClientRoundEventService, payload: {})
+function ClientRoundEventService.OnShowEndScreen(self: ClientRoundEventService, payload)
 	local masterList = payload.MASTER_LIST
 	local total = payload.TOTAL
 	
@@ -542,49 +543,47 @@ function ClientRoundEventService.OnShowEndScreen(self: ClientRoundEventService, 
 	
 	task.wait(1)
 	
-	local newIntValue = Instance.new("IntValue")
-	newIntValue.Value = tonumber(coinDisplayText.Text)
+	-- local newIntValue = Instance.new("IntValue")
+	-- newIntValue.Value = tonumber(coinDisplayText.Text)
 	
-	local newIntValue2 = Instance.new("IntValue")
-	newIntValue2.Value = payload.TOTAL
+	-- local newIntValue2 = Instance.new("IntValue")
+	-- newIntValue2.Value = payload.TOTAL
 	
-	local moneyTween2 = TweenService:Create(newIntValue, TweenInfo.new(payload.COIN_COLLECTION_TIME+1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Value = newIntValue.Value + payload.TOTAL})
-	local moneyTween3 = TweenService:Create(newIntValue2, TweenInfo.new(payload.COIN_COLLECTION_TIME+1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Value = 0})
+	-- local moneyTween2 = TweenService:Create(newIntValue, TweenInfo.new(payload.COIN_COLLECTION_TIME+1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Value = newIntValue.Value + payload.TOTAL})
+	-- local moneyTween3 = TweenService:Create(newIntValue2, TweenInfo.new(payload.COIN_COLLECTION_TIME+1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Value = 0})
 	
-	newIntValue.Changed:Connect(function()
-		coinDisplayText.Text = newIntValue.Value
-	end)
+	-- newIntValue.Changed:Connect(function()
+	-- 	coinDisplayText.Text = newIntValue.Value
+	-- end)
 	
-	newIntValue2.Changed:Connect(function()
-		endScreenTotalValueText.Text = newIntValue2.Value
-	end)
+	-- newIntValue2.Changed:Connect(function()
+	-- 	endScreenTotalValueText.Text = newIntValue2.Value
+	-- end)
 	
-	for i = 1, 100 do
-		task.spawn(function()
-			local coinTemplateClone = CoinTemplate:Clone()
-			coinTemplateClone.Parent = endScreenGui
+	-- for i = 1, 100 do
+	-- 	task.spawn(function()
+	-- 		local coinTemplateClone = CoinTemplate:Clone()
+	-- 		coinTemplateClone.Parent = endScreenGui
 				
-			GuiModule.BezierObject(coinTemplateClone, UDim2.new(0.563, 0, 0.842, 0), UDim2.new(0.911, 0, 0.022, 0), payload.COIN_COLLECTION_TIME)
+	-- 		GuiModule.BezierObject(coinTemplateClone, UDim2.new(0.563, 0, 0.842, 0), UDim2.new(0.911, 0, 0.022, 0), payload.COIN_COLLECTION_TIME)
 				
-			coinTemplateClone:Destroy()
-		end)
+	-- 		coinTemplateClone:Destroy()
+	-- 	end)
 		
-		task.wait()
+	-- 	task.wait()
 		
-		if i == 1 then
-			moneyTween2:Play()
-			moneyTween3:Play()
-		end
-	end
+	-- 	if i == 1 then
+	-- 		moneyTween2:Play()
+	-- 		moneyTween3:Play()
+	-- 	end
+	-- end
 	
-	moneyTween2.Completed:Wait()
+	-- moneyTween2.Completed:Wait()
 	
-	newIntValue:Destroy()
-	newIntValue2:Destroy()
-	
-	--for i = 0, 100 do
-	--	task.wait(0.05)
-	--end
+	-- newIntValue:Destroy()
+	-- newIntValue2:Destroy()
+
+	CurrencyGuiModule.TransferCoins(endScreenTotalValueText, payload.TOTAL, payload.COIN_COLLECTION_TIME)
 end
 
 function ClientRoundEventService.OnHideEndScreen(self: ClientRoundEventService, payload: {})

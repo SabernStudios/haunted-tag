@@ -503,7 +503,7 @@ function PodiumService.RevealPlayers(self: PodiumService)
 		
 		local mostText = podiumModel.SpawnPart.BillboardGui.Frame.Most
 		
-		local fullSuperlative = award.Name .. "•" .. tostring(highestAmount)
+		local fullSuperlative = award.Name .. "•" .. tostring(math.floor(highestAmount))
 		
 		for i = 1, #fullSuperlative, 1 do
 			mostText.Text = string.sub(fullSuperlative, 1, i)

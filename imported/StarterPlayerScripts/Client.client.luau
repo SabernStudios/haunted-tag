@@ -15,6 +15,7 @@ local pickup = sharedFile:WaitForChild("Remotes"):WaitForChild("Pickup")
 local progressionEvent = sharedFile:WaitForChild("Remotes"):WaitForChild("ProgressionEvent")
 local roundEvent = sharedFile:WaitForChild("Remotes"):WaitForChild("RoundEvent")
 local taskEvent = sharedFile:WaitForChild("Remotes"):WaitForChild("TaskEvent")
+local xpRemote = sharedFile:WaitForChild("Remotes"):WaitForChild("XP")
 
 local player = Players.LocalPlayer
 local character = player.Character or player.CharacterAdded:Wait()
@@ -35,9 +36,9 @@ local HighlightManager = require(script.Parent.HighlightManager)
 local RunAnimSanitization = game:GetService("StarterPlayer").StarterCharacterScripts.RunAnimSanitization
 
 -- Custom Services
-local CameraServiceClient = require(services:WaitForChild("CameraServiceClient"))
 local ClientRoundEventService = require(services:WaitForChild("ClientRoundEventService"))
 local ClientTaskService = require(services:WaitForChild("ClientTaskService"))
+local ClientXPService = require(services:WaitForChild("ClientXPService"))
 local CustomizationService = require(services:WaitForChild("ClientCustomizationService"))
 local GuiButtonService = require(services:WaitForChild("GuiButtonService"))
 local PickupService = require(services:WaitForChild("PickupService"))
@@ -171,6 +172,10 @@ end)
 
 taskEvent.OnClientEvent:Connect(function(tag: string, payload: {})
 	ClientTaskService:OnEvent(tag, payload)
+end)
+
+xpRemote.OnClientEvent:Connect(function(xpAmount: number) 
+	ClientXPService:AddXPToQueue(xpAmount)
 end)
 
 -- Character Death

@@ -1,4 +1,5 @@
 local PS = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local SSS = game:GetService("ServerScriptService")
 
 -- Controller Data
@@ -7,11 +8,16 @@ local controllerDataTable = {}
 -- Classes
 local BaseCharacterClass = require(SSS.Classes.Character.BaseCharacterClass)
 
+-- Packages
+local Packages = ReplicatedStorage.Packages
+local StringUtils = require(Packages.StringUtils)
+
 -- Custom Services
 local CharacterService = require(SSS.Services.CharacterService)
 local RoundService = require(SSS.Services.RoundService)
 local TaskService = require(SSS.Services.TaskService)
 local TagService = require(SSS.Services.TagService)
+local XPService = require(SSS.Services.XPService)
 
 local function onPlayerAdded(player: Player)
 	local character = player.Character or player.CharacterAdded:Wait()
@@ -68,5 +74,7 @@ end)
 -- Added wait time in order to debug menus
 
 task.wait(3)
+
+XPService:AddXP(game:GetService("Players").ninjishua, 500)
 
 RoundService:StartRound()

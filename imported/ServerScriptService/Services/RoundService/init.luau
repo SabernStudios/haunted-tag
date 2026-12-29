@@ -59,7 +59,7 @@ local TELEPORT_TIME = 2
 local GHOST_SELECTION_TIME = 5
 local GHOST_SELECTION_REACTION_TIME = 3
 local COUNTDOWN_TIME = 4
-local ROUND_TIME = 300
+local ROUND_TIME = 5
 local ROUND_OVER_TIME = 3
 local PODIUM_CAMERA_TWEEN_TIME = 1
 local PODIUM_CAMERA_TWEEN_INFO = TweenInfo.new(PODIUM_CAMERA_TWEEN_TIME, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
@@ -531,11 +531,9 @@ function RoundService.ShowEndScreen(self: RoundService)
 	for _, player in currentRound:GetPlayers() do
 		local userId = player.UserId
 		
-		local characterObject = CharacterService:GetCharacterFromPlayer(player)
-		
 		local masterList, total = CurrencyService:CalculateCoinTotal(currentRound.RoundStatTrackers[userId])
-		
-		characterObject.Currency:TryAddCoins(total)
+
+		CurrencyService:TryAddCoins(player, total)
 		
 		roundEvent:FireClient(player, "ShowEndScreen", {MASTER_LIST = masterList, TOTAL = total, END_SCREEN_FRAME_TWEEN_INFO = END_SCREEN_FRAME_TWEEN_INFO, PER_FRAME_END_SCREEN_TIME = PER_FRAME_END_SCREEN_TIME, COIN_COLLECTION_TIME = COIN_COLLECTION_TIME})
 	end

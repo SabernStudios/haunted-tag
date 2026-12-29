@@ -6,11 +6,15 @@
 
     "ReplicatedStorage": {
       "$className": "ReplicatedStorage",
-      "$ignoreUnknownInstances": true,
 
       "Shared": {
-        "$path": "imported/Shared",
-        "$ignoreUnknownInstances": true
+          "$path": "imported/Shared",
+          "$ignoreUnknownInstances": true
+      },
+
+      "Packages": {
+          "$path": "imported/Packages",
+          "$ignoreUnknownInstances": true
       }
     },
 

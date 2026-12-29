@@ -22,6 +22,8 @@ function ClientTaskService.DisplayTasks(self: ClientTaskService, taskList: {})
 	if not taskList then
 		return
 	end
+
+	TaskGuiModule.ClearTasks()
 	
 	for i = 1, 3 do
 		local taskItem = taskList[i]

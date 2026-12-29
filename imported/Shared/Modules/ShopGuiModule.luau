@@ -47,24 +47,22 @@ local rarityColorTable = {
 -- Variables
 local player = Players.LocalPlayer
 
-local playerGui: PlayerGui = player:WaitForChild("PlayerGui")
+local playerGui = player:WaitForChild("PlayerGui")
 
-local shopGui: ScreenGui = playerGui:WaitForChild("ShopGui")
-local shopGuiBackground: Frame = shopGui:WaitForChild("Background")
+local shopGui = playerGui:WaitForChild("ShopGui")
+local shopGuiBackground = shopGui:WaitForChild("Background")
 
-local shopItemFrame: Frame = shopGuiBackground:WaitForChild("ItemFrame")
-local shopItemName: Frame = shopGuiBackground:WaitForChild("ItemName")
+local shopItemFrame = shopGuiBackground:WaitForChild("ItemFrame")
+local shopItemName = shopGuiBackground:WaitForChild("ItemName")
 
-local shopCategories: Frame = shopGuiBackground:WaitForChild("Categories")
-local itemListFrame: Frame = shopGuiBackground:WaitForChild("ItemListFrame")
-local items: ScrollingFrame = itemListFrame:WaitForChild("Items")
+local shopCategories = shopGuiBackground:WaitForChild("Categories")
+local itemListFrame = shopGuiBackground:WaitForChild("ItemListFrame")
+local items = itemListFrame:WaitForChild("Items")
 
-local items: ScrollingFrame = itemListFrame:WaitForChild("Items")
+local currencyGui = playerGui:WaitForChild("CurrencyGui")
 
-local currencyGui: ScreenGui = playerGui:WaitForChild("CurrencyGui")
-
-local coinFrame: Frame = currencyGui:WaitForChild("CoinFrame")
-local coinDisplayText: Frame = coinFrame:WaitForChild("Display")
+local coinFrame = currencyGui:WaitForChild("CoinFrame")
+local coinDisplayText = coinFrame:WaitForChild("Display")
 
 -- Shop Assets
 local shopAssets = ReplicatedStorage.Assets.Shop
@@ -177,7 +175,7 @@ function ShopGuiModule.ResetItemList()
 end
 
 function ShopGuiModule.AddItem(name: string, price: number, rarity: string, layout: number?, thumbnail: string?): Frame
-	local shopItemFrameClone: Frame = itemFrame:Clone()
+	local shopItemFrameClone = itemFrame:Clone()
 	
 	shopItemFrameClone.Name = name
 	shopItemFrameClone.ShopItem.BottomFrame.Tag.Text = name

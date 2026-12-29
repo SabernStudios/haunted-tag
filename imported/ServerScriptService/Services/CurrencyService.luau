@@ -1,5 +1,12 @@
--- Constants
+-- Services
+local SSS = game:GetService("ServerScriptService")
 
+-- Custom Services
+local Services = SSS.Services
+
+local CharacterService = require(Services.CharacterService)
+
+-- Constants
 local KEY_DATA = {
 	["Tags"] = {"Tags", 10},
 	["TimeSpentInChase"] = {"Time In Chase", 1},
@@ -34,6 +41,14 @@ function CurrencyService.CalculateCoinTotal(self: CurrencyService, roundStatsObj
 	end
 	
 	return masterList, total
+end
+
+function CurrencyService.TryAddCoins(self: CurrencyService, player: Player, amount: number)
+	local characterObject = CharacterService:GetCharacterFromPlayer(player)
+
+	if amount <= 0 then return end
+
+	characterObject.Currency.Coins += amount
 end
 
 type CurrencyService = typeof(CurrencyService) & {
