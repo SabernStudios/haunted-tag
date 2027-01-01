@@ -28,7 +28,7 @@ function XPModule.CalculateToLevel(currentLevel: number, currentXP: number, xpAm
     local levelAttained = currentLevel
     remainingXPPool -= (XPModule.GetXPForLevel(currentLevel+1) - currentXP)
 
-    if remainingXPPool <= 0 then
+    if remainingXPPool < 0 then
         return levelAttained
     end
 

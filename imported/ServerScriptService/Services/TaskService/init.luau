@@ -128,29 +128,31 @@ end
 
 function TaskService.GetRandomTask(self: TaskService, category: TaskCategory, difficulty: TaskDifficulty)
 	local tasks = self:GetTasksOfCategory(category)
-	
+
 	local validTasks = {}
 	
 	for _, task in tasks do
-		local taskName = task[1]
-		local taskData = task[2]
-		taskData["CurrentProgress"] = 0
-		taskData["Completed"] = false
-		taskData["Claimed"] = false
-		if taskData.Difficulty == difficulty then
-			table.insert(validTasks, {Name = taskName, Payload = taskData})
+		if task[2].Difficulty == difficulty then
+			table.insert(validTasks, task)
 		end
 	end
 	
 	if #validTasks == 0 then
-		for _, entry in tasks do
-			table.insert(validTasks, {Name = entry[1], Payload = entry[2]})
-    	end
+		validTasks = tasks
+	end
+
+	if #validTasks == 0 then
+		error("No tasks found of category: "..category)
 	end
 	
-	local task = validTasks[math.random(1, #validTasks)]
+	local taskUsed = validTasks[math.random(1, #validTasks)]
+	local taskData = taskUsed[2]
+
+	taskData.CurrentProgress = 0
+    taskData.Completed = false
+    taskData.Claimed = false
 	
-	return task
+	return {Name = taskUsed[1], Payload = taskData}
 end
 
 function TaskService.GetCategoriesInTaskList(self: TaskService, oldTasks)
@@ -231,7 +233,7 @@ function TaskService.TryClaimTask(self: TaskService, player: Player, taskIndex: 
 		end
 	end
 
-	characterObject.Task.DailyTasks[taskIndex].Claimed = true
+	characterObject.Task.DailyTasks[taskIndex].Payload.Claimed = true
 
 	return true
 end

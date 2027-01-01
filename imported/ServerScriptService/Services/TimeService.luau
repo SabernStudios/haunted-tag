@@ -20,10 +20,14 @@ local TaskService = require(Services.TaskService)
 local TimeService = {}
 
 function TimeService.Init(self: TimeService)
-
+    
 end
 
 function TimeService.AddProcess(self: TimeService, tag: string, interval: number, func: any, intervalType: TimeIntervalType?)
+    if processRegistrar[tag] then
+        return
+    end
+
     local intervalTypeUsed = "TICKS"
 
     if intervalType then
@@ -48,6 +52,12 @@ function TimeService.AddProcess(self: TimeService, tag: string, interval: number
 end
 
 function TimeService.CancelTask(self: TimeService, tag: string)
+    local thread = processRegistrar[tag]
+
+    if not thread then
+        return
+    end
+
     task.cancel(processRegistrar[tag])
     processRegistrar[tag] = nil
 end

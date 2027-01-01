@@ -84,13 +84,13 @@ function BaseCharacterClass.new(params: {
 		self.Item = ItemController.new(self :: BaseCharacterClass, params.controllerData.Item)
 		self.Wardrobe = WardrobeController.new(self :: BaseCharacterClass, params.controllerData.Wardrobe)
 		self.Task = TaskController.new(self :: BaseCharacterClass, params.controllerData.Task)
-		self.XP = XPController.new()
+		self.XP = XPController.new(self :: BaseCharacterClass, params.controllerData.XP)
 	else
 		self.Currency = CurrencyController.new(self :: BaseCharacterClass)
 		self.Item = ItemController.new(self :: BaseCharacterClass)
 		self.Wardrobe = WardrobeController.new(self :: BaseCharacterClass)
 		self.Task = TaskController.new(self :: BaseCharacterClass)
-		self.XP = XPController.new()
+		self.XP = XPController.new(self :: BaseCharacterClass)
 	end
 	
 	-- Meta Mutators
@@ -131,7 +131,8 @@ function BaseCharacterClass:GetControllerData()
 		Currency = {COINS = self.Currency.Coins},
 		Item = {OWNED_ITEMS = self.Item.OwnedItems},
 		Wardrobe = {EQUIPPED = self.Wardrobe.Equipped},
-		Task = {DAILY_TASKS = self.Task.DailyTasks}
+		Task = {DAILY_TASKS = self.Task.DailyTasks},
+		XP = {CURRENT_XP = self.XP.CurrentXP, CURRENT_LEVEL = self.XP.CurrentLevel}
 	}
 end
 
@@ -143,7 +144,8 @@ type ControllerData = {
 	Currency: any,
 	Item: any,
 	Wardrobe: any,
-	Task: any
+	Task: any,
+	XP: any
 }
 
 return BaseCharacterClass

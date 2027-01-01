@@ -1,11 +1,26 @@
 -- Services
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+-- Player
+local player = Players.LocalPlayer
+
+-- PlayerGui
+local playerGui = player:WaitForChild("PlayerGui")
+
+local currencyGui = playerGui:WaitForChild("CurrencyGui")
+
 -- Modules
-local TaskGuiModule = require(ReplicatedStorage.Shared.Modules.TaskGuiModule)
+local Modules = ReplicatedStorage.Shared.Modules
+
+local TaskGuiModule = require(Modules.TaskGuiModule)
+local CurrencyGuiModule = require(Modules.CurrencyGuiModule)
 
 -- Remotes (Functions)
 local taskClaim = ReplicatedStorage.Shared.Remotes.TaskClaim
+
+-- Constants
+local REWARD_TRANSFER_TIME = 1.5
 
 -- Custom Services
 local Services = ReplicatedStorage.Shared.Services
@@ -77,6 +92,80 @@ function ClientTaskService.CompleteTask(self: ClientTaskService, taskIndex: numb
 			end
 
 			completedText.Text = "Claimed"
+
+			local taskFrame = taskCompletedButton.Parent
+
+			if not taskFrame then
+				return
+			end
+
+			local rewardsFrame = taskFrame:FindFirstChild("RewardsFrame")
+
+			if not rewardsFrame then 
+				return
+			end
+
+			for _, reward in rewardsFrame:GetChildren() do
+				if reward:IsA("Frame") then
+					if reward.Name == "Coins" then
+						local rewardAmountText = reward:FindFirstChild("RewardAmount")
+						local rewardIcon = reward:FindFirstChild("RewardIcon")
+
+						if not rewardAmountText or not rewardAmountText:IsA("TextLabel") then
+							continue
+						end
+
+						if not rewardIcon or not rewardIcon:IsA("ImageLabel") then
+							continue
+						end
+
+						local rewardAmount = tonumber(rewardAmountText.Text)
+
+						if rewardAmount < 0 then
+							continue
+						end
+
+						-- Call to transfer coins automatically
+						local relativePosition = rewardIcon.AbsolutePosition - currencyGui.AbsolutePosition
+
+						local guiSize = currencyGui.AbsoluteSize
+
+						local scaledPosition = UDim2.fromScale(relativePosition.X / guiSize.X, relativePosition.Y / guiSize.Y)
+
+						task.spawn(function()
+							CurrencyGuiModule.TransferCoins(rewardAmountText, rewardAmount, REWARD_TRANSFER_TIME, scaledPosition, 0.3)
+						end)
+					elseif reward.Name == "XP" then
+						local rewardAmountText = reward:FindFirstChild("RewardAmount")
+						local rewardIcon = reward:FindFirstChild("RewardIcon")
+
+						if not rewardAmountText or not rewardAmountText:IsA("TextLabel") then
+							continue
+						end
+
+						if not rewardIcon or not rewardIcon:IsA("ImageLabel") then
+							continue
+						end
+
+						local rewardAmount = tonumber(rewardAmountText.Text)
+
+						if rewardAmount < 0 then
+							continue
+						end
+
+						-- Call to transfer coins automatically
+						local relativePosition = rewardIcon.AbsolutePosition - currencyGui.AbsolutePosition
+
+						local guiSize = currencyGui.AbsoluteSize
+
+						local scaledPosition = UDim2.fromScale(relativePosition.X / guiSize.X, relativePosition.Y / guiSize.Y)
+
+						task.spawn(function()
+							CurrencyGuiModule.TransferXP(rewardAmountText, rewardAmount, REWARD_TRANSFER_TIME, scaledPosition, 0.3)
+						end)
+					end
+				end
+			end
 
 			GuiButtonService:UnregisterButton(taskCompletedButton)
 		end

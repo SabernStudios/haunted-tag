@@ -20,11 +20,12 @@ local CharacterService = require(Services.CharacterService)
 
 local XPService = {}
 
-function XPService.AddXP(self: XPService, player: Player, xpAmount: number)
+function XPService.AddXP(self: XPService, player: Player, xpAmount: number, dataReloading: booelan?)
     if not table.find(Players:GetPlayers(), player) then return end
     if xpAmount < 0 then return end
 
     local characterObject = CharacterService:GetCharacterFromPlayer(player)
+    print(characterObject.Character)
 
     local xpController = characterObject.XP
 
@@ -47,7 +48,11 @@ function XPService.AddXP(self: XPService, player: Player, xpAmount: number)
         xpController.CurrentXP = remainingXPPool
     end
 
-    XPRemote:FireClient(player, xpAmount)
+    if dataReloading then
+        
+    else
+        XPRemote:FireClient(player, xpAmount)
+    end
 end
 
 type XPService = typeof(XPService) & {

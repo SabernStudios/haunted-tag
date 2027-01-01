@@ -58,6 +58,7 @@ function TaskGuiModule.DisplayTask(taskName: string, rewards: {}, layoutOrder: n
 	for typ, amount in rewards do
 		local rewardPresetClone = rewardPreset:Clone()
 
+		rewardPresetClone.Name = typ
 		rewardPresetClone.RewardIcon.ImageContent = iconDict[typ]
 		rewardPresetClone.RewardAmount.Text = tostring(amount)
 

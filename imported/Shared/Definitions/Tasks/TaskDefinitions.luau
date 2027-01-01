@@ -96,7 +96,7 @@ return {
 	},
 	["Tag 10 Players"] = {
 		Category = "Tags",
-		Difficulty = "Easy",
+		Difficulty = "Hard",
 		ProgressNeeded = 10,
 		Rewards = {Coins = 220, XP = 55},
 	}
