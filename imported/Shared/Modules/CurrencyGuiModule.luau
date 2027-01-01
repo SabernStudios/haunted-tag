@@ -51,7 +51,7 @@ function CurrencyGuiModule.TransferCoins(removeFromText: TextLabel, currencyMove
 	newIntValue.Value = tonumber(addTo.Text)
 	
 	local newIntValue2 = Instance.new("IntValue")
-	newIntValue2.Value = currencyMoved + (tonumber(removeFromText.Text) or 0)
+	newIntValue2.Value = (tonumber(removeFromText.Text) or currencyMoved)
 	
 	local moneyTween1 = TweenService:Create(newIntValue, TweenInfo.new(rCollectionTime+1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Value = newIntValue.Value + currencyMoved})
 	local moneyTween2 = TweenService:Create(newIntValue2, TweenInfo.new(rCollectionTime+1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Value = newIntValue2.Value - currencyMoved})

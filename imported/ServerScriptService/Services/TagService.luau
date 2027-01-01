@@ -11,8 +11,10 @@ local taggers = {}
 
 -- Custom Services
 local Services = SSS.Services
+
 local CharacterService = require(Services.CharacterService)
 local StatService = require(Services.StatService)
+local TaskService = require(Services.TaskService)
 
 local TagService = {}
 
@@ -113,6 +115,8 @@ function TagService:TagPlayer(tagger: Player, target: Player)
 	-- Update stats
 	StatService:IncrementPlayerStat(tagger, "Tags", 1)
 	StatService:IncrementPlayerStat(target, "TimesTagged", 1)
+
+	TaskService:AddProgress(tagger, "Tags", 1)
 	
 	---- Notify the players
 	--ReplicatedStorage.Events.Tagged:FireClient(tagger, target)

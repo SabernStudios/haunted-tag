@@ -3,25 +3,25 @@ return {
 	["Play for 5 minutes"] = {
 		Category = "Playtime",
 		Difficulty = "Easy",
-		ProgressNeeded = 5,
+		ProgressNeeded = 5*60,
 		Rewards = {Coins = 50, XP = 70},
 	},
 	["Play for 10 minutes"] = {
 		Category = "Playtime",
 		Difficulty = "Medium",
-		ProgressNeeded = 10,
+		ProgressNeeded = 10*60,
 		Rewards = {Coins = 70, XP = 100},
 	},
 	["Play for 15 minutes"] = {
 		Category = "Playtime",
 		Difficulty = "Medium",
-		ProgressNeeded = 15,
+		ProgressNeeded = 15*60,
 		Rewards = {Coins = 80, XP = 120},
 	},
 	["Play for 30 minutes"] = {
 		Category = "Playtime",
 		Difficulty = "Hard",
-		ProgressNeeded = 30,
+		ProgressNeeded = 30*60,
 		Rewards = {Coins = 100, XP = 150},
 	},
 	-- Powerup

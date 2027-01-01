@@ -28,7 +28,6 @@ function CurrencyController.new(baseCharacter, data: {}?): CurrencyController
 end
 
 function CurrencyController:TryAddCoins(amount: number)
-	print("Ran")
 	self.Coins += amount
 end
 

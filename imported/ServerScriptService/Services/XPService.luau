@@ -37,8 +37,11 @@ function XPService.AddXP(self: XPService, player: Player, xpAmount: number)
 
     remainingXPPool -= xpConsumed
 
+    if xpController.CurrentLevel ~= flatLevel then
+        xpController.CurrentXP = 0
+    end
+    
     xpController.CurrentLevel = flatLevel
-    xpController.CurrentXP = 0
 
     if remainingXPPool > 0 then
         xpController.CurrentXP = remainingXPPool

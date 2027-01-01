@@ -46,6 +46,7 @@ function ClientXPService.AnimateNoLevelXP(self: ClientXPService, currentXP: numb
 
     -- Animate Text Prep
     local textIntAnimator = Instance.new("IntValue")
+    textIntAnimator.Value = currentXP
 
     textIntAnimator.Changed:Connect(function(a0: number)
         XPText.Text = tostring(a0) .. "/" .. tostring(xpNextLevel)

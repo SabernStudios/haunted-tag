@@ -1,4 +1,4 @@
-local PS = game:GetService("Players")
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local SSS = game:GetService("ServerScriptService")
 
@@ -14,6 +14,7 @@ local StringUtils = require(Packages.StringUtils)
 
 -- Custom Services
 local CharacterService = require(SSS.Services.CharacterService)
+local PlaytimeService = require(SSS.Services.PlaytimeService)
 local RoundService = require(SSS.Services.RoundService)
 local TaskService = require(SSS.Services.TaskService)
 local TagService = require(SSS.Services.TagService)
@@ -32,7 +33,7 @@ local function onPlayerAdded(player: Player)
 	--RoundService:SpawnPlayerInLobby(player)
 end
 
-PS.PlayerAdded:Connect(function(player: Player)
+Players.PlayerAdded:Connect(function(player: Player)
 	onPlayerAdded(player)
 	
 	player.CharacterAdded:Connect(function(character: Model)
@@ -62,7 +63,7 @@ PS.PlayerAdded:Connect(function(player: Player)
 	end)
 end)
 
-PS.PlayerRemoving:Connect(function(player: Player)
+Players.PlayerRemoving:Connect(function(player: Player)
 	table.remove(CharacterService.Characters, table.find(CharacterService.Characters, player))
 	
 	if TagService:GetIsTagger(player) then
@@ -73,8 +74,17 @@ end)
 
 -- Added wait time in order to debug menus
 
-task.wait(3)
+task.wait(5)
 
-XPService:AddXP(game:GetService("Players").ninjishua, 500)
+PlaytimeService:Init()
+
+-- XPService:AddXP(Players.ninjishua, 500)
+
+-- Blanket approach to test how client completion looks
+TaskService:AddProgress(Players.ninjishua, "Playtime", 250)
+TaskService:AddProgress(Players.ninjishua, "Currency", 500)
+TaskService:AddProgress(Players.ninjishua, "Powerup", 20)
+TaskService:AddProgress(Players.ninjishua, "Tags", 10)
+TaskService:AddProgress(Players.ninjishua, "NoTags", 5)
 
 RoundService:StartRound()
