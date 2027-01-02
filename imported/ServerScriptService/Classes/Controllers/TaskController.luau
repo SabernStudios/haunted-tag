@@ -8,6 +8,8 @@ function TaskController.new(baseCharacter, data: TaskData?): TaskController
 		
 	}
 	
+	self.LastReset = 0 -- Based on unix time. If more than 24 hours, or 86400 seconds have 
+	
 	if data then
 		self.DailyTasks = data.DAILY_TASKS
 	else

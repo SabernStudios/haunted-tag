@@ -161,7 +161,9 @@ function ClientTaskService.CompleteTask(self: ClientTaskService, taskIndex: numb
 						local scaledPosition = UDim2.fromScale(relativePosition.X / guiSize.X, relativePosition.Y / guiSize.Y)
 
 						task.spawn(function()
-							CurrencyGuiModule.TransferXP(rewardAmountText, rewardAmount, REWARD_TRANSFER_TIME, scaledPosition, 0.3)
+							local iconsNotVisible = true
+							
+							CurrencyGuiModule.TransferXP(rewardAmountText, rewardAmount, REWARD_TRANSFER_TIME, scaledPosition, 0.3, iconsNotVisible)
 						end)
 					end
 				end

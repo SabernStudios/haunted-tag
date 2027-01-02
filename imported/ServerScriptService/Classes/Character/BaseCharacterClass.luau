@@ -54,7 +54,7 @@ local CharacterService = require(SSS.Services.CharacterService)
 function BaseCharacterClass.new(params: {
 	name: string,
 	character: Model,
-	controllerData: ControllerData?,
+	playerData: PlayerData,
 	}): BaseCharacterClass
 	
 	local self = setmetatable({}, BaseCharacterClass)
@@ -77,21 +77,14 @@ function BaseCharacterClass.new(params: {
 	-- State Readers/ Controllers
 	self.TimedState = TimedStateController.new(self.State :: StateMachine, self.Input :: InputController)
 	self.Cooldown = CooldownController.new(self :: BaseCharacterClass)
-	
-	-- Frill Stuff
-	if params.controllerData ~= {} and params.controllerData ~= nil then
-		self.Currency = CurrencyController.new(self :: BaseCharacterClass, params.controllerData.Currency)
-		self.Item = ItemController.new(self :: BaseCharacterClass, params.controllerData.Item)
-		self.Wardrobe = WardrobeController.new(self :: BaseCharacterClass, params.controllerData.Wardrobe)
-		self.Task = TaskController.new(self :: BaseCharacterClass, params.controllerData.Task)
-		self.XP = XPController.new(self :: BaseCharacterClass, params.controllerData.XP)
-	else
-		self.Currency = CurrencyController.new(self :: BaseCharacterClass)
-		self.Item = ItemController.new(self :: BaseCharacterClass)
-		self.Wardrobe = WardrobeController.new(self :: BaseCharacterClass)
-		self.Task = TaskController.new(self :: BaseCharacterClass)
-		self.XP = XPController.new(self :: BaseCharacterClass)
-	end
+
+	local playerData = params.playerData
+
+	self.Currency = CurrencyController.new(self :: BaseCharacterClass, playerData.Currency)
+	self.Item = ItemController.new(self :: BaseCharacterClass, playerData.Inventory)
+	self.Wardrobe = WardrobeController.new(self :: BaseCharacterClass, playerData.Wardrobe)
+	self.Task = TaskController.new(self :: BaseCharacterClass, playerData.Task)
+	self.XP = XPController.new(self :: BaseCharacterClass, playerData.XP)
 	
 	-- Meta Mutators
 	self.Powerup = PowerupController.new(self :: BaseCharacterClass)
@@ -126,26 +119,56 @@ function BaseCharacterClass.new(params: {
 	return self
 end
 
-function BaseCharacterClass:GetControllerData()
-	return {
-		Currency = {COINS = self.Currency.Coins},
-		Item = {OWNED_ITEMS = self.Item.OwnedItems},
-		Wardrobe = {EQUIPPED = self.Wardrobe.Equipped},
-		Task = {DAILY_TASKS = self.Task.DailyTasks},
-		XP = {CURRENT_XP = self.XP.CurrentXP, CURRENT_LEVEL = self.XP.CurrentLevel}
-	}
-end
+type PlayerData = {
+    SchemaVersion: number,
+
+    Currency: {
+        Coins: number,
+    },
+
+    XP: {
+        CurrentLevel: number,
+        CurrentXP: number,
+    }, 
+
+    Inventory: {
+        Characters: {any},
+        Skins: {any},
+        Accessories: {any},
+        TagFX: {any},
+        Emotes: {any},
+    },
+
+    Wardrobe: {
+        Character: string,
+        Skin: string,
+        Accessories: {any},
+        TagFX: string,
+        Emotes: {any},
+    },
+
+    Task: {
+        DailyTasks: {},
+        LastReset: number,
+    },
+
+    Statistics: {
+        TotalTags: number,
+        TotalPlaytime: number,
+        GamesPlayed: number,
+        GamesWon: number,
+    },
+
+    Settings: {
+        MusicVolume: number,
+        SoundVolume: number,
+    }
+}
 
 export type BaseCharacterClass = typeof(BaseCharacterClass.new) & {
 	
 }
 
-type ControllerData = {
-	Currency: any,
-	Item: any,
-	Wardrobe: any,
-	Task: any,
-	XP: any
-}
+
 
 return BaseCharacterClass

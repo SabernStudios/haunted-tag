@@ -12,14 +12,10 @@ local CharacterService = require(SSS.Services.CharacterService)
 local CurrencyController = {}
 CurrencyController.__index = CurrencyController
 
-function CurrencyController.new(baseCharacter, data: {}?): CurrencyController
+function CurrencyController.new(baseCharacter, data: CurrencyData): CurrencyController
 	local self = setmetatable({}, CurrencyController)
 	
-	self.Coins = 25000
-	
-	if data then
-		self.Coins = data.COINS
-	end
+	self.Coins = data.Coins
 	
 	-- After having all data loaded, fire the client to update the owned currency UI
 	ItemEvent:FireClient(Players:GetPlayerFromCharacter(baseCharacter.Character), "UpdateCurrency", {COINS = self.Coins})
@@ -30,6 +26,10 @@ end
 function CurrencyController:TryAddCoins(amount: number)
 	self.Coins += amount
 end
+
+type CurrencyData = {
+	Coins: number
+}
 
 export type CurrencyController = typeof(CurrencyController) & {
 	

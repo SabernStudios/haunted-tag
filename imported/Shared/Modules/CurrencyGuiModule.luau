@@ -95,7 +95,7 @@ function CurrencyGuiModule.TransferCoins(removeFromText: TextLabel, currencyMove
 	newIntValue2:Destroy()
 end
 
-function CurrencyGuiModule.TransferXP(removeFromText: TextLabel, currencyMoved: number, collectionTime: number?, startUDim2: UDim2?, scale: number?)
+function CurrencyGuiModule.TransferXP(removeFromText: TextLabel, currencyMoved: number, collectionTime: number?, startUDim2: UDim2?, scale: number?, iconsNotVisible: boolean?)
 	local rCollectionTime = collectionTime or BASE_COLLECTION_TIME
 	
 	local newIntValue = Instance.new("IntValue")
@@ -106,30 +106,34 @@ function CurrencyGuiModule.TransferXP(removeFromText: TextLabel, currencyMoved: 
 	newIntValue.Changed:Connect(function()
 		removeFromText.Text = newIntValue.Value
 	end)
-	
-	for i = 1, 50 do
-        local template = xpIcon
 
-		task.spawn(function()
-			local templateClone = template:Clone()
-			templateClone.Parent = currencyGui
+	if iconsNotVisible then
+		xpTween:Play()
+	else
+		for i = 1, 50 do
+			local template = xpIcon
 
-			if scale then
-				templateClone.Size = GuiModule.ConvertMultipliedUDim2(templateClone.Size, scale)
+			task.spawn(function()
+				local templateClone = template:Clone()
+				templateClone.Parent = currencyGui
+
+				if scale then
+					templateClone.Size = GuiModule.ConvertMultipliedUDim2(templateClone.Size, scale)
+				end
+					
+				GuiModule.BezierObject(templateClone, startUDim2 or UDim2.new(0.563, 0, 0.842, 0), UDim2.new(0.291, 0, 0.943, 0), (collectionTime or BASE_COLLECTION_TIME))
+					
+				templateClone:Destroy()
+			end)
+			
+			task.wait(0.01)
+			
+			if i == 1 then
+				xpTween:Play()
 			end
-				
-			GuiModule.BezierObject(templateClone, startUDim2 or UDim2.new(0.563, 0, 0.842, 0), UDim2.new(0.291, 0, 0.943, 0), (collectionTime or BASE_COLLECTION_TIME))
-				
-			templateClone:Destroy()
-		end)
-		
-		task.wait(0.01)
-		
-		if i == 1 then
-			xpTween:Play()
 		end
 	end
-	
+
 	xpTween.Completed:Wait()
 	
 	newIntValue:Destroy()
